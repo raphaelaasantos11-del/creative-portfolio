@@ -1,0 +1,56 @@
+.rotulo { margin: 0 0 28px; font-size: var(--t-ui); color: var(--cor-tinta-2); }
+
+.estudio {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) 27%;
+  min-height: 100vh; min-height: 100svh;
+  padding: 120px 0 72px var(--margem);
+}
+.estudio__texto { padding-right: 4vw; }
+.estudio__manifesto {
+  margin: 0;
+  font-size: clamp(40px, 5.5vw, 92px); line-height: 1.08; letter-spacing: -0.035em;
+}
+.palavra-foto {
+  display: inline-block; vertical-align: -0.1em;
+  width: 2.5em; height: 0.82em; border-radius: 0.12em; overflow: hidden;
+  background: var(--cor-fio);
+}
+.palavra-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.estudio__equipe { display: flex; gap: 14px; margin: 56px 0 0; padding: 0; list-style: none; }
+.estudio__equipe li { width: 24px; height: 24px; border-radius: 50%; background: var(--cor-equipe-1); }
+.estudio__equipe li:nth-child(6n + 2) { background: var(--cor-equipe-2); }
+.estudio__equipe li:nth-child(6n + 3) { background: var(--cor-equipe-3); }
+.estudio__equipe li:nth-child(6n + 4) { background: var(--cor-equipe-4); }
+.estudio__equipe li:nth-child(6n + 5) { background: var(--cor-equipe-5); }
+.estudio__equipe li:nth-child(6n + 6) { background: var(--cor-equipe-6); }
+
+.estudio__margem { position: relative; border-left: 1px solid var(--cor-tinta); margin-top: -32px; }
+.nota {
+  position: absolute; left: 0; margin: 0; padding-left: 9%;
+  font-size: clamp(14px, 1.3vw, 19px); white-space: nowrap;
+  transform: translateY(-50%);
+}
+.nota::before {
+  content: ""; position: absolute; left: calc(9% - 14px); top: 50%;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--cor-tinta); transform: translateY(-50%);
+}
+.estudio__fios { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.estudio__fios path { fill: none; stroke: var(--cor-tinta); stroke-width: 1; }
+
+@media (max-width: 760px) {
+  .estudio { grid-template-columns: 1fr; padding: 96px 16px 64px; min-height: 0; }
+  .estudio__texto { padding-right: 0; }
+  .estudio__manifesto { font-size: 38px; line-height: 1.1; }
+  .estudio__margem {
+    border-left: 0; border-top: 1px solid var(--cor-tinta); margin: 40px 0 0; padding-top: 20px;
+    display: grid; gap: 10px;
+  }
+  /* relative (não static): o ponto de cada nota se posiciona nela; com static, sem a animação, os três pontos
+     caíam juntos no meio da margem */
+  .nota { position: relative; transform: none; padding-left: 16px; font-size: 16px; top: auto !important; }
+  .nota::before { left: 0; }
+  .estudio__fios { display: none; }
+  .estudio__equipe { margin-top: 36px; gap: 10px; }
+  .estudio__equipe li { width: 20px; height: 20px; }
+}

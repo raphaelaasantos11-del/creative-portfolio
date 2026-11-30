@@ -1,0 +1,28 @@
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px var(--margem);
+  pointer-events: none;
+  transition: transform .5s var(--ease);
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -28px 0; z-index: -1;
+  background: linear-gradient(color-mix(in srgb, var(--cor-fundo) 94%, transparent) 55%, transparent);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.nav--solta::before { opacity: 1; }
+.nav--escondida { transform: translateY(-110%); }
+@media (prefers-reduced-motion: reduce) { .nav, .nav::before { transition: none; } }
+.nav > * { pointer-events: auto; }
+.nav__marca { display: block; width: 104px; color: var(--cor-tinta); }
+.nav__marca svg { display: block; width: 100%; height: auto; }
+.nav__links { display: flex; gap: 8px; }
+@media (max-width: 640px) {
+  .nav { padding: 16px; }
+  .nav__marca { width: 84px; }
+  .nav__links { gap: 4px; }
+  .nav__links .pilula { --altura: 30px; padding: 0 11px; font-size: 12px; }
+  .nav__marca { width: 78px; }
+}
+/* no toque, o wordmark da nav ganha 44 px de altura de área de toque sem sair do lugar */
+@media (pointer: coarse) { .nav__marca { padding-block: 14px; margin-block: -14px; } }

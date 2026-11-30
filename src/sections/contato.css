@@ -1,0 +1,57 @@
+.contato { position: relative; overflow: hidden; padding-top: 18vh; }
+.contato__ceu { position: absolute; inset: 0 0 auto 0; height: 80vh; pointer-events: none; }
+.flutua {
+  position: absolute; display: block; height: auto;
+  width: calc(var(--w) * 1.25vw);
+  left: var(--x); top: var(--y);
+  /* --p é a profundidade (0 longe, 1 perto): longe, a foto fica desfocada e mais apagada */
+  filter: blur(calc((1 - var(--p)) * 6px)); opacity: calc(.45 + var(--p) * .55);
+  transform: translate(-50%, 0);
+  will-change: transform;
+}
+.citacao { position: relative; margin: 0 auto; max-width: 15em; text-align: center; font-size: clamp(28px, 2.7vw, 46px); }
+.citacao::before {
+  content: ""; position: absolute; inset: -40% -14%; z-index: -1;
+  background: radial-gradient(closest-side, var(--cor-fundo) 50%, transparent 100%);
+}
+.citacao { z-index: 0; }
+.citacao blockquote { margin: 0; line-height: 1.18; letter-spacing: -0.02em; }
+.citacao figcaption { margin-top: 22px; font-size: clamp(15px, 1.2vw, 19px); }
+/* frase do negócio no lugar do depoimento (sem figcaption): repõe a altura da assinatura, para o rodapé não subir */
+.citacao:not(:has(figcaption)) blockquote { margin-bottom: calc(22px + 1.4em * 0.42); }
+
+.rodape { position: relative; margin-top: 24vh; }
+.rodape__colunas {
+  display: grid; grid-template-columns: 1fr 1fr auto; align-items: start; gap: 24px;
+  padding: 0 var(--margem) 5vw;
+}
+.rodape__convite h2 { margin: 0 0 16px; font-size: clamp(18px, 1.45vw, 23px); font-weight: 400; }
+.rodape__convite .pilula { --altura: 44px; padding: 0 28px; font-size: 15px; }
+.rodape__endereco { display: grid; gap: 6px; padding-top: 14px; font-style: normal; font-size: clamp(15px, 1.2vw, 19px); }
+.rodape__redes { margin: 0; padding: 0 4vw 0 0; list-style: none; display: grid; gap: 6px; font-size: clamp(15px, 1.2vw, 19px); }
+.rodape a:not(.pilula) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+@media (hover: hover) { .rodape a:not(.pilula):hover { background-size: 100% 1px; } }
+
+/* wordmark de borda a borda, cortado pela base da página */
+.rodape__marca { overflow: hidden; padding: 0 var(--margem) 10px; }
+.rodape__marca-in { color: var(--cor-tinta); }
+.rodape__marca svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .contato { padding-top: 120px; }
+  .contato__ceu { height: 560px; }
+  .flutua { width: calc(var(--w) * 2.4vw); }
+  .citacao { font-size: 26px; padding: 0 16px; max-width: none; }
+  .rodape { margin-top: 140px; }
+  .rodape__colunas { grid-template-columns: 1fr 1fr; padding: 0 16px 40px; row-gap: 32px; }
+  .rodape__convite { grid-column: 1 / -1; }
+  .rodape__endereco { padding-top: 0; font-size: 15px; }
+  .rodape__redes { padding: 0; font-size: 15px; justify-items: end; }
+  .rodape__marca { padding: 0 16px 8px; }
+}
+/* no toque, cada link do rodapé tem 44 px de altura (a lista fica um pouco mais aberta no celular) */
+@media (pointer: coarse) {
+  .rodape__endereco, .rodape__redes { gap: 0; }
+  .rodape__endereco a, .rodape__redes a { display: inline-flex; align-items: center; min-height: 44px; }
+  .rodape__endereco, .rodape__redes { margin-top: -11px; }
+}

@@ -1,0 +1,65 @@
+*, *::before, *::after { box-sizing: border-box; }
+/* nunca rolar para o lado: clip (não hidden, que vira contêiner de rolagem e atrapalha o pin) é só a rede de segurança */
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--cor-fundo); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-tinta);
+  font-family: var(--fonte);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+.pilula {
+  display: inline-flex; align-items: center; gap: 8px;
+  --altura: 32px;
+  height: var(--altura); padding: 0 16px; border: 0;
+  background: var(--cor-pilula); color: var(--cor-tinta);
+  border-radius: var(--raio-pilula);
+  font-size: var(--t-ui); font-weight: 500;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.pilula--tinta { background: var(--cor-tinta); color: var(--cor-fundo); }
+@media (hover: hover) {
+  .pilula:hover { background: var(--cor-tinta); color: var(--cor-fundo); }
+  .pilula--tinta:hover { background: var(--cor-acento); }
+}
+/* no toque, a pílula fica do mesmo tamanho na tela, mas a área de toque cresce para 44 px de altura: a caixa cresce
+   (com margem negativa, para não empurrar nada) e o fundo da pílula passa para um ::before na altura de antes.
+   Por isso a altura de uma pílula muda pela variável --altura, nunca por height. */
+@media (pointer: coarse) {
+  .pilula {
+    --toque: max(0px, calc((44px - var(--altura)) / 2));
+    position: relative; isolation: isolate;
+    height: calc(var(--altura) + 2 * var(--toque));
+    margin-block: calc(-1 * var(--toque));
+    background: none;
+  }
+  .pilula::before {
+    content: ""; position: absolute; inset: var(--toque) 0; z-index: -1;
+    border-radius: inherit; background: var(--cor-pilula);
+    transition: background .25s var(--ease);
+  }
+  .pilula--tinta::before { background: var(--cor-tinta); }
+}
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Títulos em Playfair Display (brandbook da Creative); o resto fica em Poppins */
+.tunel__frase, .caso__cliente, .indice__titulo, .metodo__titulo, .estudio__manifesto,
+.linha__cliente, .citacao blockquote, .tunel__fundo-frase, .rodape__convite h2 {
+  font-family: var(--fonte-titulo); font-weight: 400;
+}
+.tunel__frase { letter-spacing: -0.015em; }
+.caso__cliente { font-weight: 400; letter-spacing: -0.02em; line-height: .98; font-size: clamp(48px, 7vw, 124px); }
+.estudio__manifesto { letter-spacing: -0.02em; font-size: clamp(36px, 4.7vw, 80px); }
+.indice__titulo, .metodo__titulo { letter-spacing: -0.025em; }
+.linha__cliente { letter-spacing: -0.015em; }
+.citacao blockquote { letter-spacing: -0.01em; font-style: italic; }
+@media (max-width: 640px) {
+  .caso__cliente { font-size: 44px; }
+  .estudio__manifesto { font-size: 34px; }
+}

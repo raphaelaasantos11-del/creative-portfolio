@@ -1,0 +1,35 @@
+// Ordem de inicialização. O HTML já está na página (src/sections/*.html, montado pelo vite.config.js) e o CSS não
+// entra por aqui: ele vem por <link> no index.html (src/styles/site.css), senão no dev do Vite a página aparece crua
+// por um instante a cada recarregamento.
+//   1. as seções presas, na ordem da página: o túnel (cena em Three.js + percurso) e o método
+//   2. as animações das outras seções e a nav
+//   3. o Lenis por último: nascido antes dos pins, ele guarda a altura antiga e a página trava no meio
+// Cada módulo confere se a seção dele existe: tirar uma seção é apagar a linha dela no index.html.
+// window.__margem guarda o percurso, a cena e o Lenis, para conferir uma posição do túnel pelo console.
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { criarCena } from './motion/cena.js'
+import { criarPercurso } from './motion/percurso.js'
+import { estudio } from './motion/estudio.js'
+import { metodo } from './motion/metodo.js'
+import { indice } from './motion/indice.js'
+import { contato } from './motion/contato.js'
+import { criarSuave } from './motion/suave.js'
+import { nav } from './motion/nav.js'
+
+gsap.registerPlugin(ScrollTrigger)
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// pins primeiro (túnel e método), na ordem da página; Lenis por último
+const tunel = document.querySelector('.tunel')
+const cena = tunel ? criarCena(tunel, { reduzido }) : null
+const percurso = cena ? criarPercurso(tunel, cena) : null
+estudio({ reduzido })
+metodo()
+indice({ reduzido })
+if (!reduzido) contato()
+nav()
+
+window.__margem = { percurso, cena, lenis: reduzido ? null : criarSuave() }
+
+document.fonts?.ready.then(() => ScrollTrigger.refresh())

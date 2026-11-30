@@ -1,0 +1,88 @@
+<section class="indice" id="indice" aria-labelledby="indice-titulo">
+  <header class="indice__topo">
+    <h2 class="indice__titulo" id="indice-titulo">Todos os projetos</h2>
+    <!-- Os filtros: data-filtro="todos" mostra tudo; os outros mostram as linhas com o mesmo data-cat -->
+    <div class="indice__filtros" role="group" aria-label="Filtrar por formato">
+      <button class="pilula pilula--tinta" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="pilula" data-filtro="carrosseis" aria-pressed="false">Carrosséis</button>
+      <button class="pilula" data-filtro="estaticos" aria-pressed="false">Estáticos</button>
+    </div>
+  </header>
+  <!-- Uma linha por projeto: ano, cliente, disciplina, cidade, o filtro em data-cat e a foto. A foto aparece pequena
+       na linha no celular e grande, seguindo o cursor, no computador (retrato 4:5, cortada no meio). -->
+  <ul class="indice__lista">
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">01</span>
+      <span class="linha__cliente">Like Premium</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Imobiliário</span>
+      <img class="linha__mini" src="/trabalhos/p-like-premium-i.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">02</span>
+      <span class="linha__cliente">Feitosa &amp; Santos</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Advocacia</span>
+      <img class="linha__mini" src="/trabalhos/p-feitosa-i.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="carrosseis" tabindex="0">
+      <span class="linha__ano">03</span>
+      <span class="linha__cliente">Lívia Coelho</span>
+      <span class="linha__disciplina">Carrosséis</span>
+      <span class="linha__cidade">Psicologia</span>
+      <img class="linha__mini" src="/trabalhos/p-livia-i.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="carrosseis" tabindex="0">
+      <span class="linha__ano">04</span>
+      <span class="linha__cliente">Yris Tavares</span>
+      <span class="linha__disciplina">Carrosséis</span>
+      <span class="linha__cidade">Nutrição</span>
+      <img class="linha__mini" src="/trabalhos/p-yris-i.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="carrosseis" tabindex="0">
+      <span class="linha__ano">05</span>
+      <span class="linha__cliente">Alves &amp; Fraga</span>
+      <span class="linha__disciplina">Carrosséis</span>
+      <span class="linha__cidade">Advocacia</span>
+      <img class="linha__mini" src="/trabalhos/p-alves-fraga.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">06</span>
+      <span class="linha__cliente">Bida</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Marketing e conteúdo</span>
+      <img class="linha__mini" src="/trabalhos/p-bida.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="carrosseis" tabindex="0">
+      <span class="linha__ano">07</span>
+      <span class="linha__cliente">Flouw</span>
+      <span class="linha__disciplina">Capa de carrossel</span>
+      <span class="linha__cidade">Marketing</span>
+      <img class="linha__mini" src="/trabalhos/p-flouw.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">08</span>
+      <span class="linha__cliente">Caplux</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Higienização de capacetes</span>
+      <img class="linha__mini" src="/trabalhos/p-caplux.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">09</span>
+      <span class="linha__cliente">AMX Engenharia</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Engenharia</span>
+      <img class="linha__mini" src="/trabalhos/p-amx.webp" alt="" loading="lazy" />
+    </li>
+    <li class="linha" data-cat="estaticos" tabindex="0">
+      <span class="linha__ano">10</span>
+      <span class="linha__cliente">Pará Blocos</span>
+      <span class="linha__disciplina">Posts estáticos</span>
+      <span class="linha__cidade">Construção</span>
+      <img class="linha__mini" src="/trabalhos/p-para-blocos.webp" alt="" loading="lazy" />
+    </li>
+  </ul>
+  <!-- o número antes de "de 10" é a contagem das linhas visíveis, feita pelo indice.js -->
+  <p class="indice__conta"><span data-conta>10</span> de 10 projetos</p>
+  <figure class="indice__foto" aria-hidden="true"><img alt="" /></figure>
+</section>

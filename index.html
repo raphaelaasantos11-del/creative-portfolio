@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative · estúdio de design</title>
+  <meta name="description" content="Creative, estúdio de design: posts, carrosséis, identidade visual e landing pages, com intenção em cada peça." />
+  <meta name="theme-color" content="#d8cfc4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e a cor de fundo ligam aqui, antes de qualquer arquivo;
+       a folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Ao trocar a paleta em tokens.css,
+       troque aqui a cor do tema padrão (a --cor-fundo). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      // a --cor-fundo de cada tema: o fundo da primeira pintura e a cor do navegador no celular
+      var temas = { margem: '#d8cfc4', noite: '#1a1a1a' };
+      var t = new URLSearchParams(location.search).get('tema');
+      if (!temas[t]) t = 'margem';
+      if (t !== 'margem') d.dataset.tema = t;
+      d.style.backgroundColor = temas[t];
+      document.querySelector('meta[name="theme-color"]').content = temas[t];
+    })();
+  </script>
+  <style>
+    body { margin: 0; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css" />
+  <link rel="preload" as="image" href="/trabalhos/like-premium.webp" />
+</head>
+<body>
+  <!-- o início da página (o link do wordmark): fora do túnel, que fica preso e mudaria o ponto de chegada -->
+  <span id="topo" aria-hidden="true"></span>
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao tunel -->
+    <!-- @secao estudio -->
+    <!-- @secao metodo -->
+    <!-- @secao indice -->
+    <!-- @secao contato -->
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

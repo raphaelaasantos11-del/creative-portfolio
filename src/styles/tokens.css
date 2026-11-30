@@ -1,0 +1,63 @@
+/* Cores em papéis, nunca pelo nome: trocar a paleta é mudar só este bloco (e a cor de fundo do <head> do index.html).
+   Paleta Creative: bege papel, marrom café (texto), terracota (acento), verde musgo (marca) e preto. ?tema=noite mostra
+   a versão escura. O túnel em 3D lê --cor-fundo daqui (o fundo e a neblina), então ele troca junto. */
+:root {
+  --cor-fundo: #d8cfc4;        /* o papel do site, o fundo e a neblina do túnel, os véus atrás dos textos */
+  --cor-tinta: #42251b;        /* texto, wordmark, fios fortes, pílula de ação */
+  --cor-tinta-2: #5e4438;      /* texto secundário: rótulos, a contagem do índice */
+  --cor-apagada: #9d8b7b;      /* as etapas do método que ainda não chegaram */
+  --cor-fio: #c3b6a7;          /* fios finos, a régua, a vaga da foto ainda carregando */
+  --cor-pilula: #e9e2d9;       /* pílulas claras: nav e filtros */
+  --cor-acento: #9a4108;       /* terracota: a linha do índice sob o cursor, o hover da pílula escura */
+  --cor-sobre-acento: #f3ede5; /* texto sobre o acento */
+  --cor-marca: #4f5b3a;        /* verde musgo: a marca desenhada no quadro da grade do método */
+  --cor-papel: #e6ded3;        /* o papel da grade de construção */
+  --cor-guia: #a89987;         /* as linhas da grade de construção */
+  --cor-quadro: #cdc2b4;       /* fundo dos quadros do método enquanto a foto carrega */
+  --cor-sombra: rgb(26 26 26 / .45); /* a sombra da foto que segue o cursor no índice */
+  /* as bolinhas da equipe no Estúdio, uma cor por pessoa (repetem a partir da sétima) */
+  --cor-equipe-1: #9a4108;
+  --cor-equipe-2: #4f5b3a;
+  --cor-equipe-3: #42251b;
+  --cor-equipe-4: #1a1a1a;
+  --cor-equipe-5: #b8a992;
+  --cor-equipe-6: #8a9052;
+
+  /* tipo (Geist pelo Fontsource, em fonts.css) */
+  --fonte: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --t-micro: 12px;
+  --t-ui: 13px;
+  --t-frase: clamp(24px, 2.9vw, 52px);
+  --t-cliente: clamp(56px, 8.4vw, 150px);
+
+  /* espaço */
+  --margem: clamp(16px, 2.6vw, 40px);
+  --raio-pilula: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* noite: a versão escura da Creative (preto, bege e terracota mais clara) */
+:root[data-tema='noite'] {
+  --cor-fundo: #1a1a1a;
+  --cor-tinta: #d8cfc4;
+  --cor-tinta-2: #a99c8e;
+  --cor-apagada: #6d625a;
+  --cor-fio: #36312d;
+  --cor-pilula: #2a2623;
+  --cor-acento: #c5662a;
+  --cor-sobre-acento: #1a1a1a;
+  --cor-marca: #a3ad74;
+  --cor-papel: #221f1c;
+  --cor-guia: #574e47;
+  --cor-quadro: #26221f;
+  --cor-sombra: rgb(0 0 0 / .6);
+  --cor-equipe-1: #c5662a;
+  --cor-equipe-2: #a3ad74;
+  --cor-equipe-3: #d8cfc4;
+  --cor-equipe-4: #6d625a;
+  --cor-equipe-5: #b8a992;
+  --cor-equipe-6: #8a9052;
+}

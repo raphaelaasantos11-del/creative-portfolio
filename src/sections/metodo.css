@@ -1,0 +1,49 @@
+.metodo { position: relative; }
+.metodo__palco {
+  height: 100vh; height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 28px;
+  padding: 112px var(--margem) 56px;
+  overflow: hidden;
+}
+.metodo__titulo { margin: 0; font-size: clamp(32px, 3.3vw, 56px); font-weight: 400; letter-spacing: -0.03em; }
+.metodo__janela { position: relative; min-height: 0; }
+.metodo__tira {
+  position: absolute; inset: 0 auto 0 0;
+  display: flex; gap: 0; margin: 0; padding: 0; list-style: none;
+  will-change: transform;
+}
+.quadro { height: 100%; aspect-ratio: 3 / 4; flex: none; overflow: hidden; background: var(--cor-quadro); }
+.quadro img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quadro--grade { display: grid; place-items: center; background: var(--cor-papel); }
+.grade { height: 92%; width: auto; }
+.grade__guias * { fill: none; stroke: var(--cor-guia); stroke-width: 0.8; }
+.grade__forma path, .grade__forma circle { fill: var(--cor-marca); }
+
+.regua { position: relative; }
+.regua__fio { height: 1px; background: var(--cor-fio); }
+.regua__fio i { display: block; height: 1px; background: var(--cor-tinta); transform-origin: 0 50%; transform: scaleX(0); }
+.regua__etapas {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  margin: 0; padding: 0; list-style: none;
+}
+.etapa { position: relative; padding-top: 16px; }
+.etapa::before { content: ""; position: absolute; left: 0; top: -6px; width: 1px; height: 12px; background: var(--cor-fio); transition: background .3s, height .3s, top .3s; }
+.etapa:last-child { text-align: right; }
+.etapa:last-child::before { left: auto; right: 0; }
+.etapa__nome { display: block; font-size: clamp(15px, 1.25vw, 19px); color: var(--cor-apagada); transition: color .3s; }
+.etapa__frase { display: block; margin-top: 6px; font-size: 14px; max-width: 30ch; opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.etapa:last-child .etapa__frase { margin-left: auto; }
+.etapa.ativa .etapa__nome { color: var(--cor-tinta); }
+.etapa.ativa::before { background: var(--cor-tinta); height: 16px; top: -8px; }
+.etapa.ativa .etapa__frase { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .metodo__palco { padding: 88px 16px 32px; gap: 20px; }
+  .metodo__titulo { font-size: 30px; max-width: 12ch; }
+  .etapa__nome { font-size: 13px; }
+  /* a frase ocupa a régua inteira: cada etapa a puxa de volta para a borda esquerda (--i é a posição da etapa,
+     posta pelo metodo.js) */
+  .etapa__frase { position: absolute; left: calc(-100% * var(--i, 0)); top: 42px; width: calc(100vw - 32px); max-width: none; }
+  .regua { padding-bottom: 48px; }
+  .regua__etapas li:last-child .etapa__frase { left: auto; right: 0; text-align: right; }
+}
