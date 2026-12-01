@@ -1,37 +1,60 @@
 <section class="metodo" aria-labelledby="metodo-titulo">
   <div class="metodo__palco">
-    <h2 class="metodo__titulo" id="metodo-titulo">Como uma peça nasce aqui</h2>
-    <!-- A tira: a mesma marca (a da Torra Alta) em quatro estados, um quadro 3:4 por etapa da régua, na mesma ordem.
-         Um quadro é uma foto ou um desenho (o segundo é a marca na grade de construção, em SVG). -->
+    <h2 class="metodo__titulo" id="metodo-titulo">Do briefing à entrega, passo a passo</h2>
+    <!-- A tira: um quadro 3:4 por etapa da régua, na mesma ordem. Cada quadro é desenhado em HTML e CSS (unidades cqw, que seguem a largura do quadro). -->
     <div class="metodo__janela">
       <ol class="metodo__tira">
-        <li class="quadro"><img src="/trabalhos/metodo-escuta.webp" alt="Slide de abertura do carrossel da Alves & Fraga Advogadas, com a foto das duas advogadas" loading="lazy" /></li>
-        <li class="quadro quadro--grade">
-<svg class="grade" viewBox="0 0 400 500" aria-label="A construção de um post: margens, colunas e blocos de texto sobre a grade">
-  <g class="grade__guias">
-    <rect x="28" y="28" width="344" height="444" />
-    <line x1="200" y1="20" x2="200" y2="480" /><line x1="114" y1="20" x2="114" y2="480" /><line x1="286" y1="20" x2="286" y2="480" />
-    <line x1="20" y1="250" x2="380" y2="250" /><line x1="20" y1="150" x2="380" y2="150" /><line x1="20" y1="350" x2="380" y2="350" />
-    <circle cx="200" cy="250" r="140" />
-  </g>
-  <g class="grade__forma">
-    <path d="M56 70h200v18H56zM56 100h260v18H56zM56 130h150v18H56z" />
-    <path d="M56 388h130v10H56zM56 410h90v10H56z" />
-    <circle cx="316" cy="402" r="22" />
-  </g>
-</svg></li>
-        <li class="quadro"><img src="/trabalhos/metodo-previa.webp" alt="Slide de receita da Yris Tavares, com cacau em pó caindo de uma colher" loading="lazy" /></li>
-        <li class="quadro"><img src="/trabalhos/metodo-entrega.webp" alt="Post final do Like Premium, com o espaço gourmet" loading="lazy" /></li>
+        <li class="quadro q1">
+          <div class="q">
+          <p class="q__rotulo">01 · Briefing</p>
+          <div class="q__chat">
+            <p class="bolha">Qual é o objetivo desta peça?</p>
+            <p class="bolha bolha--eu">Atrair novos clientes</p>
+            <p class="bolha">Para quem ela fala?</p>
+            <p class="bolha bolha--eu">Quem cuida de redes sociais</p>
+            <p class="bolha">Alguma referência?</p>
+          </div>
+        </div>
+        </li>
+        <li class="quadro q2">
+          <div class="q">
+          <p class="q__rotulo">02 · Composição</p>
+          <div class="q__tipos"><span class="tipo-a">Aa</span><span class="tipo-b">Aa</span></div>
+          <div class="q__cores"><i style="--c:#d8cfc4"></i><i style="--c:#42251b"></i><i style="--c:#9a4108"></i><i style="--c:#4f5b3a"></i><i style="--c:#1a1a1a"></i></div>
+          <div class="q__grade" aria-hidden="true"><b></b><b></b><b></b></div>
+          <p class="q__nota">Playfair Display e Poppins, paleta e grade antes de qualquer arte.</p>
+        </div>
+        </li>
+        <li class="quadro q3">
+          <div class="q">
+          <p class="q__rotulo">03 · Prévia</p>
+          <div class="q__app">
+            <div class="q__barra"><i></i><i></i><i></i><span>Área do cliente</span></div>
+            <img src="/trabalhos/metodo-previa.webp" alt="Prévia de um slide de receita na área do cliente" loading="lazy" />
+            <p class="q__status">Em aprovação</p>
+            <div class="q__botoes"><span class="b-ok">Aprovar</span><span class="b-aj">Pedir ajuste</span></div>
+          </div>
+        </div>
+        </li>
+        <li class="quadro q4">
+          <div class="q">
+          <p class="q__rotulo">04 · Entrega</p>
+          <div class="q__arquivos">
+            <img src="/trabalhos/g-yris-1.webp" alt="" loading="lazy" /><img src="/trabalhos/g-yris-3.webp" alt="" loading="lazy" /><img src="/trabalhos/g-yris-5.webp" alt="" loading="lazy" /><img src="/trabalhos/g-yris-6.webp" alt="" loading="lazy" />
+          </div>
+          <ul class="q__lista"><li>carrossel_01.png</div>
+        </li><li>carrossel_02.png</li><li>carrossel_03.png</li><li>carrossel_04.png</li></ul>
+          <p class="q__ok">Pronto para publicar</p>
+        </li>
       </ol>
     </div>
-    <!-- a régua: uma etapa por quadro; a frase aparece quando o quadro dela passa pelo meio -->
     <div class="regua">
       <div class="regua__fio"><i></i></div>
       <ol class="regua__etapas">
-        <li class="etapa"><span class="etapa__nome">01 Briefing</span><span class="etapa__frase">Entender a marca, o público e o objetivo da peça.</span></li>
-        <li class="etapa"><span class="etapa__nome">02 Composição</span><span class="etapa__frase">Grade, tipografia e imagem até tudo se encaixar.</span></li>
-        <li class="etapa"><span class="etapa__nome">03 Prévia</span><span class="etapa__frase">Você acompanha e pede ajustes na sua área do cliente.</span></li>
-        <li class="etapa"><span class="etapa__nome">04 Entrega</span><span class="etapa__frase">Arquivos organizados, prontos para publicar.</span></li>
+        <li class="etapa"><span class="etapa__nome">01 Briefing</span><span class="etapa__frase">Conversamos para entender a marca, o público e o objetivo da peça.</span></li>
+        <li class="etapa"><span class="etapa__nome">02 Composição</span><span class="etapa__frase">Referências, cores, tipografia e imagem até a peça fazer sentido.</span></li>
+        <li class="etapa"><span class="etapa__nome">03 Prévia</span><span class="etapa__frase">Você acompanha na sua área do cliente e pede os ajustes por lá.</span></li>
+        <li class="etapa"><span class="etapa__nome">04 Entrega</span><span class="etapa__frase">Arquivos organizados e prontos para publicar.</span></li>
       </ol>
     </div>
   </div>

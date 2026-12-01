@@ -12,6 +12,7 @@ import { criarCena } from './motion/cena.js'
 import { criarPercurso } from './motion/percurso.js'
 import { estudio } from './motion/estudio.js'
 import { metodo } from './motion/metodo.js'
+import { carrosseis } from './motion/carrosseis.js'
 import { indice } from './motion/indice.js'
 import { contato } from './motion/contato.js'
 import { criarSuave } from './motion/suave.js'
@@ -26,6 +27,7 @@ const cena = tunel ? criarCena(tunel, { reduzido }) : null
 const percurso = cena ? criarPercurso(tunel, cena) : null
 estudio({ reduzido })
 metodo()
+carrosseis()
 indice({ reduzido })
 if (!reduzido) contato()
 nav()

@@ -57,3 +57,5 @@
   .rodape__endereco a, .rodape__redes a { display: inline-flex; align-items: center; min-height: 44px; }
   .rodape__endereco, .rodape__redes { margin-top: -11px; }
 }
+.rodape__botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.rodape__convite .pilula { --altura: 44px; }
