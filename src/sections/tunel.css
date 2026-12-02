@@ -54,7 +54,9 @@
 .caso__cliente {
   margin: 0; font-size: var(--t-cliente); font-weight: 500; line-height: .9; letter-spacing: -0.045em;
 }
-.caso__resumo { margin: 18px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.45; }
+.caso__agencia { margin: 12px 0 0; font-size: 13px; letter-spacing: .02em; color: var(--cor-tinta-2); }
+.caso__estrela { font-size: .34em; margin-left: .22em; vertical-align: .9em; color: var(--cor-acento); }
+.caso__resumo { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.45; }
 .caso__abrir { position: absolute; right: var(--margem); bottom: var(--margem); pointer-events: auto; }
 .caso__cliente, .caso__meta span, .caso__resumo { display: block; }
 .caso__meta span { display: inline-block; }
@@ -85,7 +87,7 @@
   .caso__texto { left: 16px; right: 16px; top: calc(50% + 33vw + 18px); bottom: auto; max-width: none; }
   .caso__meta { gap: 12px; font-size: 12px; flex-wrap: wrap; }
   .caso__cliente { font-size: 52px; }
-  .caso__resumo { margin-top: 12px; font-size: 14px; }
+  .caso__resumo { margin-top: 8px; font-size: 14px; }
   .caso__abrir { left: 16px; right: auto; bottom: 24px; }
   .caso::before { display: none; }
 }
