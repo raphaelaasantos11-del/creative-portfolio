@@ -82,3 +82,7 @@ h1, h2, blockquote, .estudio__manifesto { text-wrap: balance; }
   background: var(--cor-acento);
   -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat; }
 ::selection { background: color-mix(in srgb, var(--cor-acento) 30%, transparent); }
+
+/* a estrela em pequenos detalhes (sem exagero): pílula do hero e links do rodapé ao passar o mouse */
+.tunel__local::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .5em; vertical-align: -0.15em; background: var(--cor-acento);
+  -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat; }

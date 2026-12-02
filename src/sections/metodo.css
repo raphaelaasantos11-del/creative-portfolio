@@ -88,3 +88,9 @@
   .regua__etapas li:last-child .etapa__frase { left: auto; right: 0; text-align: right; }
 }
 .q__status--ok::before { background: var(--cor-marca); }
+
+/* entrega: a peça aprovada em destaque, com os arquivos para baixar */
+.q__entrega { position: relative; flex: 1; min-height: 0; }
+.q__entrega img { position: absolute; top: 4%; left: 50%; height: 88%; width: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2.4cqw; box-shadow: 0 3cqw 6cqw -2cqw rgb(0 0 0 / .5); transform: translateX(-50%) rotate(-2.5deg); }
+.q__selo-ok { position: absolute; right: 6cqw; bottom: 6%; margin: 0; display: flex; align-items: center; gap: 1.6cqw; padding: 2cqw 3.6cqw; border-radius: 99px; background: #a3ad74; color: #1a1a1a; font-size: 3.4cqw; font-weight: 600; transform: rotate(3deg); }
+.q__selo-ok .estrela { font-size: 3.6cqw; }

@@ -62,3 +62,7 @@
 
 .rodape__convite h2 span { display: block; color: var(--cor-acento); font-style: italic; }
 .rodape__logo { display: block; height: 50px; width: auto; margin: 0 var(--margem) 18px; }
+@media (hover: hover) {
+  .rodape__endereco a::before, .rodape__redes a::before { content: ""; display: inline-block; width: 0; height: .9em; margin-right: 0; background: var(--cor-acento); -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat; transition: width .3s var(--ease), margin-right .3s var(--ease); }
+  .rodape__endereco a:hover::before, .rodape__redes a:hover::before { width: .9em; margin-right: .5em; }
+}

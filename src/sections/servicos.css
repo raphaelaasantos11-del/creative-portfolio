@@ -69,3 +69,7 @@
 .plataforma__passos span { font-size: 13px; color: var(--cor-fio); line-height: 1.4; }
 @media (max-width: 900px) { .plataforma { grid-template-columns: 1fr; margin-top: 56px; border-radius: 26px; } }
 @media (max-width: 420px) { .plataforma__passos { grid-template-columns: 1fr; } }
+.servicos__titulo em { font-style: italic; font-family: var(--fonte-titulo); font-weight: 400; color: var(--cor-acento); }
+.servicos__estrela { font-size: .42em; margin-left: .25em; vertical-align: .55em; color: var(--cor-acento); animation: gira 14s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .servicos__estrela { animation: none; } }
