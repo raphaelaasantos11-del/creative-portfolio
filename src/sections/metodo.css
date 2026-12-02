@@ -87,3 +87,4 @@
   .regua { padding-bottom: 48px; }
   .regua__etapas li:last-child .etapa__frase { left: auto; right: 0; text-align: right; }
 }
+.q__status--ok::before { background: var(--cor-marca); }
