@@ -32,7 +32,10 @@ function irParaEstatico() {
   if (!tunel) return
   ScrollTrigger.getAll().filter((st) => st.trigger === tunel).forEach((st) => st.kill(true))
   tunel.classList.add('tunel--estatico')
-  tunel.querySelectorAll('.caso__foto').forEach((img) => { img.hidden = false })
+  tunel.querySelectorAll('.caso__foto').forEach((img) => {
+    if (innerWidth / innerHeight < 0.8 && img.dataset.movel) img.src = img.dataset.movel
+    img.hidden = false
+  })
   tunel.querySelectorAll('.caso, .caso *, .tunel__hero, .tunel__fundo').forEach((el) => el.removeAttribute('style'))
   tunel.querySelectorAll('.caso__num').forEach((el, i, todos) => { el.textContent = `0${i + 1} / 0${todos.length}` })
   ScrollTrigger.refresh()

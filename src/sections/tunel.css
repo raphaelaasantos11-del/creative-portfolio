@@ -16,7 +16,7 @@
   position: absolute; z-index: 0; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
   margin: 0; width: max-content; max-width: calc(100vw - 32px);
-  font-size: var(--t-frase); font-weight: 400; line-height: 1.12; letter-spacing: -0.012em;
+  font-size: clamp(26px, 3.3vw, 58px); font-weight: 400; line-height: 1.16; letter-spacing: -0.012em;
   text-align: center;
 }
 .tunel__marca {
@@ -76,7 +76,7 @@
 .tunel__progresso i { display: block; height: 100%; width: 100%; background: var(--cor-tinta); transform-origin: 0 50%; transform: scaleX(0); }
 
 @media (max-width: 640px) {
-  .tunel__frase { top: 44%; font-size: 23px; line-height: 1.15; }
+  .tunel__frase { top: 46%; font-size: 26px; line-height: 1.18; }
   .tunel__marca { width: calc(100vw - 32px); left: 16px; bottom: 20px; }
   .tunel__dica, .tunel__local { bottom: calc(20px + (100vw - 32px) * 0.214 + 18px); font-size: 12px; }
   .tunel__dica { left: 5px; }

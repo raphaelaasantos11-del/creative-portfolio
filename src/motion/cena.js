@@ -97,6 +97,8 @@ function montar(secao, { reduzido, aoFalhar }) {
   const canvas = secao.querySelector('.tunel__cena')
   const pecas = [...secao.querySelectorAll('.tunel__paredes img')]
   const fotos = [...secao.querySelectorAll('.caso')].map((c) => c.querySelector('.caso__foto'))
+  // em tela vertical (celular) cada case usa a versão -m da foto: os slides em grade, que ficam bem maiores
+  if (innerWidth / innerHeight < 0.8) fotos.forEach((img) => { if (img?.dataset.movel) img.src = img.dataset.movel })
   const PROF_DESTAQUES = fotos.map((_, i) => profundidade(i))
   const Z_FIM = profundidade(fotos.length - 1) - 25
   const FUNDO = corDoFundo()
