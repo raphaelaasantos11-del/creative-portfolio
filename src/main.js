@@ -24,11 +24,10 @@ const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // pins primeiro (túnel e método), na ordem da página; Lenis por último
 const tunel = document.querySelector('.tunel')
-// Versão estática (sem WebGL): celular pequeno por padrão (?3d=1 força o túnel, para testar) e qualquer aparelho
-// que recuse o WebGL ou perca o contexto. Os cases viram uma lista de fotos inteiras, sem a rolagem presa.
+// Versão estática (sem WebGL): só quando o aparelho recusa o WebGL, perde o contexto ou desenha preto
+// (?3d=0 força, para testar). Os cases viram uma lista de fotos inteiras, sem a rolagem presa.
 const params = new URLSearchParams(location.search)
-const celular = matchMedia('(max-width: 700px) and (pointer: coarse)').matches
-const estatico = !!tunel && (params.get('3d') === '0' || (celular && params.get('3d') !== '1'))
+const estatico = !!tunel && params.get('3d') === '0'
 function irParaEstatico() {
   if (!tunel) return
   ScrollTrigger.getAll().filter((st) => st.trigger === tunel).forEach((st) => st.kill(true))

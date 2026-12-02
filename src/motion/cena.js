@@ -267,6 +267,7 @@ function montar(secao, { reduzido, aoFalhar }) {
 
   // render só quando algo muda
   let pedido = false
+  let verificados = 0
   function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(quadro) } }
 
   function quadro() {
@@ -285,6 +286,16 @@ function montar(secao, { reduzido, aoFalhar }) {
     if (caiu) return
     posicionar()
     try { renderer.render(scene, camera) } catch (e) { falhar(); return }
+    // rede de segurança contra a "tela preta" do iOS: no começo do túnel o fundo é o papel claro; se o canvas
+    // sai preto sem dar erro, o túnel sai de cena e entra a versão estática
+    if (verificados < 3 && estado.z > Z_INICIO - 0.5) {
+      verificados++
+      try {
+        const gl = renderer.getContext(), px = new Uint8Array(4)
+        gl.readPixels(gl.drawingBufferWidth >> 1, 4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px)
+        if (px[0] + px[1] + px[2] < 24) { falhar(); return }
+      } catch (e) { /* sem leitura: segue */ }
+    }
     const parado = Math.abs(estado.z - cam.z) < 0.001 &&
       Math.abs(cursor.alvoX - cursor.x) < 0.001 && Math.abs(cursor.alvoY - cursor.y) < 0.001
     if (!parado) pedir()
