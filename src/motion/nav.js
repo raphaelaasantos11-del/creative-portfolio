@@ -9,7 +9,6 @@ export function nav() {
     const y = window.scrollY
     const d = y - ultimo
     if (Math.abs(d) < 4) return
-    el.classList.toggle('nav--escondida', d > 0 && y > limite())
     el.classList.toggle('nav--solta', y > limite())
     ultimo = y
   }

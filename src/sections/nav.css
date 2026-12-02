@@ -28,3 +28,23 @@
 }
 /* no toque, o wordmark da nav ganha 44 px de altura de área de toque sem sair do lugar */
 @media (pointer: coarse) { .nav__marca { padding-block: 14px; margin-block: -14px; } }
+
+/* nav fixa o tempo todo: sem véu, só vidro na cor do papel por trás da marca e das pílulas, que lê sobre qualquer seção */
+.nav::before { display: none; }
+.nav--escondida { transform: none; }
+.nav__marca, .nav__links {
+  padding: 6px 14px 6px 10px; border-radius: var(--raio-pilula);
+  background: color-mix(in srgb, var(--cor-fundo) 68%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor-tinta) 8%, transparent), 0 10px 24px -14px rgb(26 26 26 / .35);
+  transition: background .3s var(--ease);
+}
+.nav__links { padding: 4px; gap: 4px; }
+.nav__links .pilula { background: transparent; }
+.nav__links .pilula::before { background: transparent; }
+@media (hover: hover) { .nav__links .pilula:hover { background: var(--cor-tinta); color: var(--cor-fundo); } }
+@media (pointer: coarse) { .nav__marca { padding-block: 6px; margin-block: 0; } .nav__links .pilula:active { background: var(--cor-tinta); color: var(--cor-fundo); } }
+.nav__links .pilula:last-child { background: var(--cor-tinta); color: var(--cor-fundo); }
+.nav__links .pilula:last-child::before { background: var(--cor-tinta); }
+@media (hover: hover) { .nav__links .pilula:last-child:hover { background: var(--cor-acento); } }
+@media (max-width: 640px) { .nav__marca { padding: 4px 10px 4px 8px; } .nav__links { padding: 3px; } }
