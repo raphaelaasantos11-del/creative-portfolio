@@ -1,0 +1,56 @@
+.servicos { position: relative; padding: 110px var(--margem) 120px; }
+.servicos__titulo { margin: 0; font-size: clamp(38px, 5vw, 84px); line-height: 1.02; letter-spacing: -0.025em; }
+.servicos__sub { margin: 18px 0 0; color: var(--cor-tinta-2); font-size: 15px; }
+
+/* a mesa: cartões soltos, parados; só se mexem sob o cursor */
+.servicos__mesa { position: relative; list-style: none; margin: 56px 0 0; padding: 0; height: clamp(560px, 46vw, 760px); }
+.cartao { position: absolute; left: var(--x); top: var(--y); width: min(27%, 360px); transform: rotate(var(--r)); transition: transform .5s var(--ease), z-index 0s .5s; z-index: 1; }
+.cartao__btn {
+  all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; width: 100%; min-height: 190px;
+  padding: 26px 26px 28px; border-radius: 26px; cursor: pointer;
+  background: var(--cor-pilula); color: var(--cor-tinta);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 22px 40px -28px rgb(26 26 26 / .55);
+  transition: box-shadow .5s var(--ease), background .3s var(--ease);
+}
+.cartao--escuro .cartao__btn { background: var(--cor-tinta); color: var(--cor-fundo); }
+.cartao--terra .cartao__btn { background: var(--cor-acento); color: var(--cor-sobre-acento); }
+.cartao__rotulo { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.cartao__texto { font-family: var(--fonte-titulo); font-size: clamp(19px, 1.7vw, 26px); line-height: 1.22; letter-spacing: -.01em; }
+.cartao__btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 4px; }
+@media (hover: hover) {
+  .cartao:hover { transform: rotate(0deg) translateY(-10px) scale(1.04); z-index: 5; transition: transform .5s var(--ease); }
+  .cartao:hover .cartao__btn { box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 34px 50px -26px rgb(26 26 26 / .6); }
+}
+.cartao__btn:focus-visible { transform: none; }
+
+/* tablet e celular: grade simples, sem sobreposição */
+@media (max-width: 900px) {
+  .servicos { padding: 80px 16px 80px; }
+  .servicos__mesa { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .cartao { position: static; width: auto; transform: none; }
+  .cartao__btn { min-height: 170px; padding: 20px; gap: 16px; border-radius: 22px; }
+  .cartao__texto { font-size: 18px; }
+  .cartao:active .cartao__btn { transform: scale(.98); }
+}
+@media (max-width: 520px) { .servicos__mesa { grid-template-columns: 1fr; } .cartao__btn { min-height: 0; } }
+
+/* janela do serviço */
+.servico-janela {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; margin: auto;
+  padding: 34px 32px 30px; border: 0; border-radius: 28px;
+  background: var(--cor-fundo); color: var(--cor-tinta);
+  box-shadow: 0 40px 90px -30px rgb(26 26 26 / .6);
+}
+.servico-janela[open] { animation: servico-entra .35s var(--ease); }
+.servico-janela::backdrop { background: rgb(26 26 26 / .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.servico-janela .rotulo { margin-bottom: 10px; }
+.servico-janela__nome { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.08; letter-spacing: -.02em; }
+.servico-janela__desc { margin: 16px 0 26px; font-size: 16px; line-height: 1.65; color: var(--cor-tinta-2); }
+.servico-janela__acoes { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.servico-janela__outro { font-size: 13px; color: var(--cor-tinta-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.servico-janela__fechar {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--cor-pilula); color: var(--cor-tinta); font-size: 24px; line-height: 1; cursor: pointer;
+}
+@keyframes servico-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cartao, .servico-janela[open] { transition: none; animation: none; } }

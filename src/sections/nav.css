@@ -14,15 +14,17 @@
 .nav--escondida { transform: translateY(-110%); }
 @media (prefers-reduced-motion: reduce) { .nav, .nav::before { transition: none; } }
 .nav > * { pointer-events: auto; }
-.nav__marca { display: block; width: 104px; color: var(--cor-tinta); }
-.nav__marca svg { display: block; width: 100%; height: auto; }
+.nav__marca { display: flex; align-items: center; gap: 10px; color: var(--cor-tinta); }
+.nav__logo { display: block; height: 30px; width: auto; }
+.nav__nome { display: block; width: 104px; }
+.nav__nome svg { display: block; width: 100%; height: auto; }
 .nav__links { display: flex; gap: 8px; }
 @media (max-width: 640px) {
   .nav { padding: 16px; }
-  .nav__marca { width: 84px; }
+  .nav__nome { width: 78px; }
+  .nav__logo { height: 26px; }
   .nav__links { gap: 4px; }
   .nav__links .pilula { --altura: 30px; padding: 0 11px; font-size: 12px; }
-  .nav__marca { width: 78px; }
 }
 /* no toque, o wordmark da nav ganha 44 px de altura de área de toque sem sair do lugar */
 @media (pointer: coarse) { .nav__marca { padding-block: 14px; margin-block: -14px; } }

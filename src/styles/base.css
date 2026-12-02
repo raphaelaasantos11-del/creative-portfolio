@@ -73,3 +73,12 @@ h1, h2, blockquote, .estudio__manifesto { text-wrap: balance; }
 .caso__meta { gap: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 500; }
 .caso__meta span + span::before { content: "·"; margin: 0 .9em; }
 .caso__resumo { font-size: 16px; }
+
+/* a estrela da logo, como ornamento: máscara pintada com a cor do texto em volta (SVG embutido, sem pedido de rede) */
+:root { --estrela: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2225.67 34.22 26.52 27.47%22%3E%3Cpath fill=%22%23000%22 fill-rule=%22evenodd%22 d=%22M38.88 34.41 37.93 39.35 37.64 41.63 37.45 42.11 37.36 43.44 36.98 43.82 36.69 43.73 33.17 41.25 32.70 40.78 29.85 38.88 29.66 38.88 29.75 39.26 34.22 45.53 34.51 46.20 34.22 46.48 30.89 46.96 29.09 47.43 27.85 47.53 27.47 47.72 26.05 47.91 25.95 48.10 26.81 48.38 27.57 48.38 27.95 48.57 30.13 48.86 31.08 49.14 31.75 49.14 33.17 49.52 33.84 49.52 34.41 49.81 34.32 50.38 32.32 53.04 29.75 57.03 30.13 57.03 34.51 53.90 35.27 53.52 36.50 52.47 36.98 52.28 37.36 52.66 37.93 56.56 38.69 60.17 38.69 60.84 38.88 61.50 39.07 61.50 40.59 52.57 40.78 52.38 41.44 52.57 47.05 56.56 48.19 57.13 47.72 56.18 45.25 52.76 43.44 49.90 44.01 49.52 44.77 49.52 46.20 49.14 50.10 48.57 50.48 48.38 51.24 48.38 51.90 48.19 52.00 48.00 50.10 47.53 47.91 47.24 47.05 46.96 43.73 46.48 43.44 46.20 43.54 45.82 48.10 39.35 48.29 38.88 48.00 38.88 41.25 43.73 40.87 43.82 40.59 43.54 40.21 40.49 39.92 39.64 39.92 38.97 39.64 38.12 39.16 35.27 39.16 34.51Z%22/%3E%3C/svg%3E"); }
+.estrela { display: inline-block; flex: none; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat; }
+.rotulo::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: .6em; vertical-align: -0.2em;
+  background: var(--cor-acento);
+  -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat; }
+::selection { background: color-mix(in srgb, var(--cor-acento) 30%, transparent); }

@@ -1,0 +1,55 @@
+<section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="servicos__topo">
+    <p class="rotulo">Serviços</p>
+    <h2 class="servicos__titulo" id="servicos-titulo">O que a gente desenha</h2>
+    <p class="servicos__sub">Toque em um card para ver como funciona e pedir seu orçamento.</p>
+  </div>
+  <ul class="servicos__mesa">
+    <li class="cartao cartao--1" style="--x: 3%; --y: 6%; --r: -3deg">
+      <button type="button" class="cartao__btn" data-servico="Design para redes sociais"
+        data-desc="Posts, carrosséis, stories e capas de Reels feitos a partir do conteúdo e do direcionamento que você envia, sempre respeitando a identidade da marca. Pensado para social medias e agências que querem terceirizar a parte visual com alguém que entende o recado.">
+        <span class="cartao__rotulo"><i class="estrela" aria-hidden="true"></i>Redes sociais</span>
+        <span class="cartao__texto">Posts, carrosséis, stories e capas de Reels.</span>
+      </button>
+    </li>
+    <li class="cartao cartao--2 cartao--escuro" style="--x: 36%; --y: 0%; --r: 2deg">
+      <button type="button" class="cartao__btn" data-servico="Identidade visual"
+        data-desc="Pesquisa, referências, conceito, cores, tipografia e elementos da marca. O ponto de partida é entender o negócio, o público e a percepção que ele quer transmitir, para a identidade ter intenção e não ser só uma paleta bonita.">
+        <span class="cartao__rotulo"><i class="estrela" aria-hidden="true"></i>Identidade visual</span>
+        <span class="cartao__texto">A marca pensada do conceito à aplicação.</span>
+      </button>
+    </li>
+    <li class="cartao cartao--3" style="--x: 68%; --y: 8%; --r: -2deg">
+      <button type="button" class="cartao__btn" data-servico="Landing page"
+        data-desc="Páginas de apresentação e conversão para empresas e profissionais, com hierarquia visual, clareza de comunicação e um objetivo comercial definido desde o início.">
+        <span class="cartao__rotulo"><i class="estrela" aria-hidden="true"></i>Landing pages</span>
+        <span class="cartao__texto">Uma página clara, bonita e feita para converter.</span>
+      </button>
+    </li>
+    <li class="cartao cartao--4" style="--x: 14%; --y: 52%; --r: 2.5deg">
+      <button type="button" class="cartao__btn" data-servico="Apresentações e materiais gráficos"
+        data-desc="Apresentações, portfólios e materiais gráficos e digitais, personalizados de acordo com a necessidade de cada projeto.">
+        <span class="cartao__rotulo"><i class="estrela" aria-hidden="true"></i>Apresentações</span>
+        <span class="cartao__texto">Portfólios, apresentações e materiais gráficos.</span>
+      </button>
+    </li>
+    <li class="cartao cartao--5 cartao--terra" style="--x: 52%; --y: 50%; --r: -2.5deg">
+      <button type="button" class="cartao__btn" data-servico="Convites digitais e adesivos para stories"
+        data-desc="Convites digitais, inclusive animados, e adesivos personalizados para stories, com a cara do evento ou da marca.">
+        <span class="cartao__rotulo"><i class="estrela" aria-hidden="true"></i>Convites e adesivos</span>
+        <span class="cartao__texto">Convites digitais animados e adesivos para stories.</span>
+      </button>
+    </li>
+  </ul>
+
+  <dialog class="servico-janela" aria-labelledby="servico-nome">
+    <form method="dialog"><button class="servico-janela__fechar" aria-label="Fechar">×</button></form>
+    <p class="rotulo">Serviço</p>
+    <h3 id="servico-nome" class="servico-janela__nome"></h3>
+    <p class="servico-janela__desc"></p>
+    <div class="servico-janela__acoes">
+      <a class="pilula pilula--tinta" data-orcamento target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+      <a class="servico-janela__outro" data-orcamento-2 target="_blank" rel="noopener">ou pelo outro número</a>
+    </div>
+  </dialog>
+</section>

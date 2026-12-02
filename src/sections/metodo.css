@@ -44,7 +44,7 @@
 .q__barra { display: flex; align-items: center; gap: 1.6cqw; }
 .q__barra i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--cor-fio); }
 .q__barra span { margin-left: auto; font-size: 3cqw; color: var(--cor-tinta-2); }
-.q__app img { flex: 1; min-height: 0; width: 100%; border-radius: 1.6cqw; }
+.q__app img { flex: 1; min-height: 0; width: 100%; border-radius: 1.6cqw; object-fit: cover; object-position: center top; }
 .q__status { margin: 0; font-size: 3.4cqw; font-weight: 500; }
 .q__status::before { content: ""; display: inline-block; width: 2.2cqw; height: 2.2cqw; margin-right: 2cqw; border-radius: 50%; background: var(--cor-acento); }
 .q__botoes { display: flex; gap: 2.4cqw; }

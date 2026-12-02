@@ -59,3 +59,6 @@
 }
 .rodape__botoes { display: flex; flex-wrap: wrap; gap: 10px; }
 .rodape__convite .pilula { --altura: 44px; }
+
+.rodape__convite h2 span { display: block; color: var(--cor-acento); font-style: italic; }
+.rodape__logo { display: block; height: 50px; width: auto; margin: 0 var(--margem) 18px; }

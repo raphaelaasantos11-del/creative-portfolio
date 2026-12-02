@@ -55,7 +55,8 @@ const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)
 const mix = (a, b, t) => a + (b - a) * t
 
 // desfoque barato: viés de mipmap por plano (longe e muito perto ficam macios, como profundidade de campo)
-function comDesfoque(mat) {
+function comDesfoque(mat, ativo = true) {
+  if (!ativo) { mat.userData.vies = { value: 0 }; return mat }
   mat.userData.vies = { value: 0 }
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uVies = mat.userData.vies
@@ -66,7 +67,33 @@ function comDesfoque(mat) {
   return mat
 }
 
-export function criarCena(secao, { reduzido }) {
+// celular e tablet pequeno: cena mais leve (sem antialias, sem o viés de mipmap, texturas reduzidas, menos pixels)
+const leve = () => matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600
+
+// o navegador pode recusar WebGL, perder o contexto (iOS faz isso com pouca memória) ou falhar num shader:
+// em qualquer caso o túnel sai de cena e o site continua em versão estática (ver .tunel--estatico em tunel.css)
+export function criarCena(secao, opcoes) {
+  try {
+    return montar(secao, opcoes)
+  } catch (erro) {
+    console.warn('[creative] WebGL indisponível, usando a versão estática', erro)
+    return null
+  }
+}
+
+// reduz a foto antes de virar textura (memória de vídeo do iPhone é curta)
+function reduzida(img, max) {
+  const maior = Math.max(img.naturalWidth, img.naturalHeight)
+  if (maior <= max) return img
+  const k = max / maior
+  const c = document.createElement('canvas')
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k)
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+  return c
+}
+
+function montar(secao, { reduzido, aoFalhar }) {
+  const movel = leve()
   const canvas = secao.querySelector('.tunel__cena')
   const pecas = [...secao.querySelectorAll('.tunel__paredes img')]
   const fotos = [...secao.querySelectorAll('.caso')].map((c) => c.querySelector('.caso__foto'))
@@ -74,7 +101,17 @@ export function criarCena(secao, { reduzido }) {
   const Z_FIM = profundidade(fotos.length - 1) - 25
   const FUNDO = corDoFundo()
 
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+  const renderer = new WebGLRenderer(movel ? { canvas, antialias: false } : { canvas, antialias: true, powerPreference: 'high-performance' })
+  let caiu = false
+  function falhar() {
+    if (caiu) return
+    caiu = true
+    secao.classList.add('tunel--estatico')
+    canvas.remove()
+    aoFalhar?.()
+  }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); falhar() })
+  renderer.debug.onShaderError = falhar
   renderer.setClearColor(FUNDO)
   renderer.outputColorSpace = SRGBColorSpace
 
@@ -89,7 +126,7 @@ export function criarCena(secao, { reduzido }) {
   // da foto (aoMedir) e aparece
   function textura(img, mats, aoMedir) {
     aoCarregar(img, () => {
-      const t = new Texture(img)
+      const t = new Texture(movel ? reduzida(img, mats.length > 1 || mats[0]?.userData.parede ? 640 : 1280) : img)
       t.colorSpace = SRGBColorSpace
       t.anisotropy = Math.min(4, maxAniso)
       t.minFilter = LinearMipmapLinearFilter
@@ -105,7 +142,8 @@ export function criarCena(secao, { reduzido }) {
   }
   const cacheMat = new Map()
   function material(img) {
-    const m = comDesfoque(new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: true, depthWrite: false }))
+    const m = comDesfoque(new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: true, depthWrite: false }), !movel)
+    m.userData.parede = true
     if (!cacheMat.has(img)) cacheMat.set(img, [])
     cacheMat.get(img).push(m)
     return m
@@ -144,7 +182,7 @@ export function criarCena(secao, { reduzido }) {
   // destaques: começam na parede, como os outros, e são puxados para o centro. O plano é sempre 3:2; uma foto de
   // outra proporção é cortada no meio, como object-fit: cover
   const destaques = fotos.map((img, i) => {
-    const mat = comDesfoque(new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: true, depthWrite: false }))
+    const mat = comDesfoque(new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: true, depthWrite: false }), !movel)
     if (img) {
       textura(img, [mat], (t, prop) => {
         const alvo = DESTAQUE.w / DESTAQUE.h
@@ -180,7 +218,7 @@ export function criarCena(secao, { reduzido }) {
 
   function tamanho() {
     largura = canvas.clientWidth; altura = canvas.clientHeight
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, movel ? 1.5 : 2))
     renderer.setSize(largura, altura, false)
     camera.aspect = largura / altura
     const retrato = camera.aspect < 0.8
@@ -244,8 +282,9 @@ export function criarCena(secao, { reduzido }) {
     cam.y = cursor.y * 0.35 * forca
     camera.position.set(cam.x, cam.y, cam.z)
     camera.lookAt(cam.x * 0.3, cam.y * 0.3, cam.z - 12)
+    if (caiu) return
     posicionar()
-    renderer.render(scene, camera)
+    try { renderer.render(scene, camera) } catch (e) { falhar(); return }
     const parado = Math.abs(estado.z - cam.z) < 0.001 &&
       Math.abs(cursor.alvoX - cursor.x) < 0.001 && Math.abs(cursor.alvoY - cursor.y) < 0.001
     if (!parado) pedir()

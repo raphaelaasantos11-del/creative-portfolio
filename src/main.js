@@ -11,6 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { criarCena } from './motion/cena.js'
 import { criarPercurso } from './motion/percurso.js'
 import { estudio } from './motion/estudio.js'
+import { servicos } from './motion/servicos.js'
 import { metodo } from './motion/metodo.js'
 import { carrosseis } from './motion/carrosseis.js'
 import { indice } from './motion/indice.js'
@@ -23,9 +24,25 @@ const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // pins primeiro (túnel e método), na ordem da página; Lenis por último
 const tunel = document.querySelector('.tunel')
-const cena = tunel ? criarCena(tunel, { reduzido }) : null
+// Versão estática (sem WebGL): celular pequeno por padrão (?3d=1 força o túnel, para testar) e qualquer aparelho
+// que recuse o WebGL ou perca o contexto. Os cases viram uma lista de fotos inteiras, sem a rolagem presa.
+const params = new URLSearchParams(location.search)
+const celular = matchMedia('(max-width: 700px) and (pointer: coarse)').matches
+const estatico = !!tunel && (params.get('3d') === '0' || (celular && params.get('3d') !== '1'))
+function irParaEstatico() {
+  if (!tunel) return
+  ScrollTrigger.getAll().filter((st) => st.trigger === tunel).forEach((st) => st.kill(true))
+  tunel.classList.add('tunel--estatico')
+  tunel.querySelectorAll('.caso__foto').forEach((img) => { img.hidden = false })
+  tunel.querySelectorAll('.caso, .caso *, .tunel__hero, .tunel__fundo').forEach((el) => el.removeAttribute('style'))
+  tunel.querySelectorAll('.caso__num').forEach((el, i, todos) => { el.textContent = `0${i + 1} / 0${todos.length}` })
+  ScrollTrigger.refresh()
+}
+const cena = tunel && !estatico ? criarCena(tunel, { reduzido, aoFalhar: irParaEstatico }) : null
 const percurso = cena ? criarPercurso(tunel, cena) : null
+if (tunel && !cena) irParaEstatico()
 estudio({ reduzido })
+servicos()
 metodo()
 carrosseis()
 indice({ reduzido })
